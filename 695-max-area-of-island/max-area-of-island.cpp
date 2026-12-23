@@ -7,12 +7,13 @@ public:
             return 0;
         }
         grid[i][j] = 0;
-        int a = 1;
-        a += dfs(grid, i + 1, j);
-        a += dfs(grid, i - 1, j);
-        a += dfs(grid, i, j + 1);
-        a += dfs(grid, i, j - 1);
-        return a;
+        int area = 1;
+        area += dfs(grid, i + 1, j);
+        area += dfs(grid, i - 1, j);
+        area += dfs(grid, i, j + 1);
+        area += dfs(grid, i, j - 1);
+
+        return area;
     }
     int maxAreaOfIsland(vector<vector<int>>& grid) {
         int m = grid.size();
@@ -21,8 +22,8 @@ public:
         for(int i = 0; i < m; i++){
             for(int j = 0; j < n; j++){
                 if(grid[i][j] == 1){
-                    int a = dfs(grid, i, j);
-                    ans = max(ans, a);
+                    int area = dfs(grid, i, j);
+                    ans = max(ans, area);
                 }
             }
         }
